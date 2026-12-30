@@ -7,7 +7,7 @@ name = "freight-invoice-reconciler"
 version = "0.1.0"
 description = "Keyless synthetic freight reconciliation construction"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["tzdata>=2025.2"]
 
 [project.optional-dependencies]
 pdf = ["pdfplumber"]

@@ -33,7 +33,7 @@ def _ordinary_absolute(value: object) -> Path:
                 continue
             if part.endswith((" ", ".")) or any(c in part for c in '<>"|?*'):
                 raise ValueError("state location contains a nonordinary Windows component")
-            if PureWindowsPath(part).is_reserved():
+            if (os.path.isreserved(part) if hasattr(os.path, "isreserved") else PureWindowsPath(part).is_reserved()):
                 raise ValueError("state location contains a reserved Windows name")
     return path
 
@@ -101,6 +101,13 @@ def validate_state_path(path, *, forbidden_roots: Iterable = ()) -> Path:
             raise ValueError("SQLite state must be outside OneDrive")
         if isinstance(forbidden_roots, (str, bytes, os.PathLike)):
             raise ValueError("forbidden_roots must be a collection of absolute roots")
+        for target in (candidate, resolved):
+            for directory in target.parents:
+                if directory.name.casefold().startswith(("dropbox", "google drive", "icloud drive",
+                                                         "onedrive", "my drive", "iclouddrive")):
+                    raise ValueError("SQLite state must be outside synced folders")
+                if (directory / ".git").exists():
+                    raise ValueError("SQLite state must be outside source checkouts")
         roots = [_SOURCE_ROOT, *forbidden_roots]
         for raw_root in roots:
             root = _resolve_existing_ancestors(_ordinary_absolute(raw_root))
@@ -113,7 +120,7 @@ def validate_state_path(path, *, forbidden_roots: Iterable = ()) -> Path:
         except FileNotFoundError:
             pass
         else:
-            if not stat.S_ISREG(mode):
+            if not stat.S_ISREG(mode) or resolved.stat().st_nlink != 1:
                 raise ValueError("state target must be an ordinary file")
         return resolved
     except (OSError, RuntimeError, TypeError, ValueError) as exc:
