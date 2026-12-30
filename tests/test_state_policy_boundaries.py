@@ -126,3 +126,12 @@ def test_dangling_symlink_refuses_instead_of_treating_target_as_missing(tmp_path
         pytest.skip(f"local directory symlink capability unavailable: {exc}")
     with pytest.raises(ValueError):
         state_policy.validate_state_path(alias / "review.db")
+
+@pytest.mark.parametrize("name", ["Dropbox", "Google Drive", "iCloudDrive", "other_repo"])
+def test_external_state_only(tmp_path, name):
+    directory = tmp_path / name
+    directory.mkdir()
+    if name == "other_repo":
+        (directory / ".git").touch()
+    with pytest.raises(ValueError):
+        state_policy.validate_state_path(directory / "state.db")
