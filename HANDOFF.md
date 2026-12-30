@@ -10,7 +10,7 @@ Final Windows suite: 559 passed, zero failures/skips. Final offline Linux suite:
 
 ## Held and why
 
-Independent admission, separated authors/oracle/custodian/auditor, untouched independent corpora, human sessions and live-model evaluation remain pending: no authorized non-builder endpoints or Roy-supplied account/key exist. Current builders and descendants cannot fill those independent roles. Broader hostile-PDF/security/load qualification remains unexecuted. Builder tests establish no independent accuracy, savings or human participation. A3/Jev not_run; A4 not_run_guardrail. No push, publication, remote setup or release.
+Independent admission, separated authors/oracle/custodian/auditor, untouched independent corpora, human sessions and live-model evaluation remain pending: no authorized non-builder endpoints or Roy-supplied account/key exist. Current builders and descendants cannot fill those independent roles. Broader hostile-PDF/security/load qualification remains unexecuted. Builder tests establish no independent accuracy, savings or human participation. A3/Jev not_run; A4 not_run_guardrail. The source repository is public. Further releases remain subject to the outstanding admission, rights and security qualifications.
 
 Final DL messages were saved but could not be delivered because all four allowlisted console PIDs no longer exist. See ../agentops/runs/M13-DIRTY-20261027/assignments/FINAL-ROUND2-DISPOSITION-r1.md and send receipts. No alternate endpoints targeted.
 
